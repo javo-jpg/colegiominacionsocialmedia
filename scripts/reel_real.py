@@ -84,7 +84,7 @@ def seg(i, src, ss, dur, txt=None, audio=False, still=False, zoom=None, cy=.62, 
 def build(name, segs, music, out_dir, end=True, end_dur=3.5):
     parts, t, voice = [], 0.0, []
     for i, s in enumerate(segs):
-        parts.append(seg(i, **{k: v for k, v in s.items() if k in ("src", "ss", "dur", "txt", "still", "zoom", "cy", "cx", "subs", "nostab")}))
+        parts.append(seg(i, **{k: v for k, v in s.items() if k in ("src", "ss", "dur", "txt", "still", "zoom", "cy", "cx", "subs", "nostab", "line", "kicker")}))
         if s.get("audio"): voice.append((s["src"], s["ss"], s["dur"], t))
         t += s["dur"]
     if end:
