@@ -145,7 +145,7 @@ if want("d06-alumnos-dicen"):
     q = [("Me gusta por mis amigos y por los maestros.", "Amaya · 3.º de primaria", G, C, Y),
          ("Me gusta venir a la escuela porque es divertido. Son muy pacientes.", "Valentina · primaria", B, C, Y),
          ("Mis clases favoritas: inglés y francés.", "Alumna de primaria", P, C, Y)]
-    sl = [L_photo_full(ph("grupo.jpg"), "En sus palabras", "Lo que dicen nuestros alumnos", "Nadie lo cuenta mejor que ellos.", (.5, .3), Y, n, 0, swipe_=True)]
+    sl = [L_pola(ph("grupo.jpg"), "En sus palabras", "Lo que dicen nuestros alumnos", "Nadie lo cuenta mejor que ellos.", C, G, P, (.5, .3), n, 0, rot=-3, swipe_=True)]
     caras = ["amaya_c.jpg", "valentina_c.jpg", "frances_c.jpg"]
     for k, (t, w, *c) in enumerate(q): sl.append(L_pola(ph(caras[k]), w, "“" + t + "”", None, *c, (.5, .45), n, k + 1, rot=(3 if k % 2 else -3)))
     sl.append(L_cta(C, G, G, "¿Quieres que tu hijo lo viva?", "Agenda tu visita y conoce a nuestros maestros.", n, 4, btn="Agenda tu visita"))
@@ -161,7 +161,7 @@ if want("d07-visita-vacaciones"):
 # 8 · Felices fiestas
 if want("d08-felices-fiestas"):
     add("d08-felices-fiestas", "2026-12-24", "10:00", "Post", "Comunidad", [
-        L_photo_full(ph("v6_8.jpg"), "Colegio Mi Nación", "Felices fiestas", "Gracias a cada familia por caminar con nosotros este año.", (.5, .55), Y)],
+        L_photo_full(ph("fachada_navidad.jpg"), "Colegio Mi Nación", "Felices fiestas", "Gracias a cada familia por caminar con nosotros este año.", (.5, .3), Y)],
         f"De parte de toda la comunidad de Mi Nación: ¡felices fiestas! 🎄💚\n\nGracias a cada familia por confiar en nosotros. Que estos días estén llenos de juego, descanso y abrazos.\n\n{TAGS}")
 
 # 9 · Año nuevo
