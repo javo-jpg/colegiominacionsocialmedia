@@ -224,3 +224,10 @@ def deco(im, bg, acc, variant=0, top_only=False):
         sparkle(d, 120, 110, 36, acc); sparkle(d, 200, 175, 14, acc)
     if not top_only:
         wm = eye(mix(bg, C if dark else G, .12), 760); im.paste(wm, (Wi - 520, Hi - 560), wm)
+
+def canvas(size, bg): return Image.new("RGB", size, bg)
+def watermark(im, bg, seed=0, pos="br", size=620, a=.08):
+    dark = bg in (G, B, P)
+    s = sello(dark, size).rotate(-12, resample=Image.BICUBIC, expand=True)
+    s.putalpha(s.split()[3].point(lambda v: int(v * a)))
+    Wi, Hi = im.size; im.paste(s, (Wi - int(size * .62), Hi - int(size * .62)), s)
