@@ -6,8 +6,8 @@ lib = Image.open("/home/claude/zip/Entrega/Mockups/Libro.jpg").convert("RGB")
 def run(slug, *a): add(slug, *a)
 
 n=1; run("e01-libro-diciembre","2026-12-07","18:00","Post","Comunidad + Papás Presentes",[
- L_pola(lib,"Papás Presentes · Diciembre","El libro del mes: El amor debe ser firme","Una lectura para acompañar a nuestros hijos con cariño y límites claros.",LG,G,P,(.5,.5),0,0,rot=-3)],
- f"📚 El libro de diciembre en Papás Presentes: El amor debe ser firme.\n\nUna lectura para acompañar a nuestros hijos con cariño y con límites claros.\n\n¿Ya lo leíste? Cuéntanos en comentarios qué idea te quedó 👇\n\nPapás Presentes es gratuito y abierto a todas las familias: colegiominacion.com/papas-presentes\n\n#PapásPresentes {TAGS}")
+ L_pola(lib,"Papás Presentes · Diciembre","El libro del mes: Atrévete a disciplinar","De James Dobson. Para acompañar a nuestros hijos con cariño y límites claros.",LG,G,P,(.5,.5),0,0,rot=-3)],
+ f"📚 El libro de diciembre en Papás Presentes: Atrévete a disciplinar, de James Dobson.\n\nUna lectura para acompañar a nuestros hijos con cariño y con límites claros.\n\n¿Ya lo leíste? Cuéntanos en comentarios qué idea te quedó 👇\n\nPapás Presentes es gratuito y abierto a todas las familias: colegiominacion.com/papas-presentes\n\n#PapásPresentes {TAGS}")
 
 fot=[("p2.jpg",(.4,.45)),("p3.jpg",(.4,.45)),("p1.jpg",(.5,.5)),("p6.jpg",(.5,.5)),("p5.jpg",(.5,.5))]
 n=6; sl=[L_photo_full(ph("p2.jpg"),"Preescolar · Fresno 172","Thanksgiving en preescolar, en fotos","Gracias a las familias que vinieron.",(.4,.45),Y,n,0,swipe_=True)]
@@ -40,7 +40,7 @@ n=7; qs=["¿Qué fue lo mejor de tu año?","¿Qué aprendiste que no sabías?","
 cols=[(G,C,Y),(B,C,Y),(P,C,Y),(LG,G,G),(Y,G,P)]
 sl=[L_photo_full(ph("p3.jpg"),"Papás Presentes","5 preguntas para la cena de Navidad","Para platicar en familia, sin pantallas.",(.4,.45),Y,n,0,swipe_=True)]
 for k,q in enumerate(qs): sl.append(L_type(*cols[k],f"Pregunta {k+1}",q,None,"chat",n,k+1,big=96))
-sl.append(L_cta(C,G,G,"Este mes leemos El amor debe ser firme","Papás Presentes es gratuito y abierto a todas las familias.",n,6,btn="Conócelo"))
+sl.append(L_cta(C,G,G,"Este mes leemos Atrévete a disciplinar","Papás Presentes es gratuito y abierto a todas las familias.",n,6,btn="Conócelo"))
 run("e06-preguntas-navidad","2026-12-20","11:00","Carrusel","Guardados + compartidos",sl,
  f"5 preguntas para platicar en la cena de Navidad 🎄💬\n\n1. ¿Qué fue lo mejor de tu año?\n2. ¿Qué aprendiste que no sabías?\n3. ¿A quién quieres darle las gracias?\n4. Si pudieras pedir un deseo para la familia, ¿cuál sería?\n5. ¿Qué quieres aprender en 2027?\n\nGuárdalo 📌 y compártelo con tu familia.\n\n#PapásPresentes {TAGS}")
 
@@ -63,7 +63,7 @@ sl.append(L_cta(C,G,G,"Gracias por este año","Nos vemos el 7 de enero. ¿Quiere
 run("e09-anio-fotos","2026-12-28","12:00","Carrusel","Comunidad",sl,
  f"Nuestro 2026 en fotos 📸💚\n\nOfrendas, lecturas, Thanksgiving y muchas familias presentes. Gracias por hacerlo posible.\n\n¿Cuál fue tu momento favorito? Cuéntanos 👇\n\n{TAGS}")
 
-n=7; pr=[("Leer 10 minutos al día","Juntos, antes de dormir."),("Una comida sin pantallas","Para platicar cómo les fue."),("Decir gracias más seguido","En casa también se practica."),("Un rato de juego cada semana","Sin prisa y sin celular."),("Límites claros, con cariño","Como dice el libro del mes: el amor debe ser firme.")]
+n=7; pr=[("Leer 10 minutos al día","Juntos, antes de dormir."),("Una comida sin pantallas","Para platicar cómo les fue."),("Decir gracias más seguido","En casa también se practica."),("Un rato de juego cada semana","Sin prisa y sin celular."),("Límites claros, con cariño","Como propone el libro del mes, Atrévete a disciplinar.")]
 sl=[L_photo_full(ph("p6.jpg"),"Papás Presentes","5 propósitos en familia para 2027",None,(.5,.5),Y,n,0,swipe_=True)]
 for k,(t,b) in enumerate(pr): sl.append(L_num(*cols[k],f"{k+1:02d}",t,b,n,k+1))
 sl.append(L_cta(C,G,G,"¿Cuál van a intentar?","Cuéntanos en comentarios. Papás Presentes es para todas las familias.",n,6,btn="Conócelo"))
