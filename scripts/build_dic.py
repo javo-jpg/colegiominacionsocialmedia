@@ -81,9 +81,10 @@ if want("d01-checklist-visita"):
         ("04", "Cómo se comunican con las familias", "Que puedas hablar con maestras y dirección cuando lo necesites."),
         ("05", "Los valores en el día a día", "Más allá del discurso: respeto, convivencia y acompañamiento."),
     ]
-    sl = [L_pola(ph("p7.jpg"), "Guárdalo para tu visita", "5 cosas que tienes que ver al visitar una escuela", None, Y, G, P, (.5, .55), n, 0, swipe_=True)]
+    sl = [L_photo_full(ph("p7.jpg"), "Guárdalo para tu visita", "5 cosas que tienes que ver al visitar una escuela", None, (.5, .5), Y, n, 0, swipe_=True)]
     cols = [(G, C, Y), (C, G, P), (B, C, Y), (LG, G, G), (P, C, Y)]
-    for k, (num, t, b) in enumerate(it): sl.append(L_num(*cols[k], num, t, b, n, k + 1))
+    fotos = [("v5_5.jpg", (.5, .55)), ("v6_8.jpg", (.5, .6)), ("compu2.jpg", (.5, .5)), ("p6.jpg", (.5, .5)), ("biblioteca1.jpg", (.5, .6))]
+    for k, (num, t, b) in enumerate(it): sl.append(L_pola(ph(fotos[k][0]), num, t, b, *cols[k], fotos[k][1], n, k + 1, rot=(-3 if k % 2 else 3)))
     sl.append(L_cta(C, G, G, "Ven a ver todo esto en persona", "Agenda tu visita a Mi Nación antes de vacaciones. Preescolar en Fresno 172 y primaria en San Felipe, Coyoacán.", n, 6, btn="Agenda tu visita"))
     add("d01-checklist-visita", "2026-12-04", "18:00", "Carrusel", "Leads + guardados", sl,
         f"¿Estás buscando escuela para el próximo ciclo? 🏫\n\nGuarda este post 📌 y llévalo a tus visitas: estas 5 cosas te dicen mucho más que un folleto.\n\n1️⃣ Que tu hijo se sienta en confianza\n2️⃣ Espacios para jugar y explorar\n3️⃣ Cómo aprenden los idiomas\n4️⃣ Cómo se comunican con las familias\n5️⃣ Los valores en el día a día\n\n¿Quieres ver todo esto en Mi Nación? Agenda tu visita antes de vacaciones:\n{WA}\n\n¿Cuál agregarías tú? Cuéntanos en comentarios 👇\n\n{TAGS}")
@@ -98,8 +99,9 @@ if want("d03-preguntas-frecuentes"):
         ("¿Cómo pido informes?", "Por WhatsApp al 56 5292 2720, por teléfono al 55 5911 1865 o en colegiominacion.com."),
     ]
     cols = [(C, G, B), (B, C, Y), (LG, G, G), (Y, G, P), (G, C, Y)]
-    sl = [L_type(G, C, Y, "Admisiones", "Las preguntas que más nos hacen las familias", "Desliza: aquí están las respuestas.", "chat", n, 0, swipe_=True)]
-    for k, (q, a) in enumerate(qa): sl.append(L_type(*cols[k], f"Pregunta {k+1:02d}", q, a, None, n, k + 1, big=92))
+    sl = [L_photo_full(ph("fachada2.jpg"), "Admisiones", "Las preguntas que más nos hacen las familias", "Desliza: aquí están las respuestas.", (.5, .35), Y, n, 0, swipe_=True)]
+    fotos = [("p7.jpg", (.5, .5)), ("biblioteca2.jpg", (.5, .4)), ("compu1.jpg", (.5, .5)), ("p4.jpg", (.5, .5)), ("fachada1.jpg", (.5, .3))]
+    for k, (q, a) in enumerate(qa): sl.append(L_pola(ph(fotos[k][0]), f"Pregunta {k+1:02d}", q, a, *cols[k], fotos[k][1], n, k + 1, rot=(3 if k % 2 else -3)))
     sl.append(L_cta(C, G, G, "¿Tienes otra pregunta?", "Escríbenos por WhatsApp o déjala en comentarios y te respondemos.", n, 6, btn="Pide informes"))
     add("d03-preguntas-frecuentes", "2026-12-09", "13:00", "Carrusel", "Leads", sl,
         f"Las preguntas que más nos hacen las familias, respondidas 👇\n\n✔️ Niveles y planteles\n✔️ Idiomas\n✔️ Certificación Cambridge English\n✔️ Cómo conocer el colegio\n✔️ Cómo pedir informes\n\n¿Te quedó alguna duda? Déjala en comentarios o escríbenos:\n{WA}\n\n{TAGS}")
@@ -115,22 +117,27 @@ if want("d04-ideas-vacaciones"):
         ("Den las gracias", "Antes de dormir, cada quien dice algo por lo que está agradecido."),
     ]
     cols = [(C, G, P), (B, C, Y), (LG, G, G), (Y, G, P), (P, C, Y), (G, C, Y)]
-    sl = [L_pola(ph("p6.jpg"), "Papás Presentes", "6 ideas para unas vacaciones en familia", "Sin pantallas y sin gastar de más.", LG, G, P, (.5, .5), n, 0, rot=3, swipe_=True)]
-    for k, (t, b) in enumerate(ideas): sl.append(L_num(*cols[k], f"{k+1:02d}", t, b, n, k + 1))
+    sl = [L_photo_full(ph("p2.jpg"), "Papás Presentes", "6 ideas para unas vacaciones en familia", "Sin pantallas y sin gastar de más.", (.5, .45), Y, n, 0, swipe_=True)]
+    fotos = {1: ("tarjeta.jpg", (.5, .45)), 2: ("compu2.jpg", (.5, .5)), 5: ("tg_prim.jpg", (.5, .4))}
+    for k, (t, b) in enumerate(ideas):
+        if k in fotos: sl.append(L_pola(ph(fotos[k][0]), f"{k+1:02d}", t, b, *cols[k], fotos[k][1], n, k + 1, rot=(3 if k % 2 else -3)))
+        else: sl.append(L_num(*cols[k], f"{k+1:02d}", t, b, n, k + 1))
     sl.append(L_cta(C, G, G, "Papás Presentes es para todas las familias", "Gratuito y abierto, seas o no parte del colegio. Encuéntralo en colegiominacion.com/papas-presentes", n, 7, btn="Conócelo"))
     add("d04-ideas-vacaciones", "2026-12-11", "18:00", "Carrusel", "Compartidos + guardados", sl,
         f"6 ideas para disfrutar las vacaciones en familia 💛\n\n🍪 Cocinen juntos\n📚 Lean antes de dormir\n🎵 Juegos en inglés o francés\n✏️ Un diario de vacaciones\n🏡 Ayudar en casa\n🙏 Den las gracias\n\nGuárdalo 📌 y compártelo con esa familia que también necesita ideas.\n\nPapás Presentes es gratuito y abierto a todas las familias: colegiominacion.com/papas-presentes\n\n#PapásPresentes {TAGS}")
 
-# 5 · Esto o aquello (comentarios)
-if want("d05-esto-o-aquello"):
-    n = 5
-    pares = [("Pintar con las manos", "Construir con bloques"), ("Cantar en inglés", "Bailar en francés"), ("Jugar en el patio", "Un cuento en la biblioteca")]
-    cols = [(G, C, Y), (B, C, Y), (P, C, Y)]
-    sl = [L_type(Y, G, P, "Juguemos", "Esto o aquello: ¿cómo es tu hijo?", "Desliza y cuéntanos en comentarios.", "star", n, 0, swipe_=True)]
-    for k, (a, b) in enumerate(pares): sl.append(L_vs(*cols[k], a, b, n, k + 1))
-    sl.append(L_cta(C, G, G, "En Mi Nación hay espacio para todos", "Para los que pintan, construyen, cantan y leen. Ven a conocernos.", n, 4, btn="Agenda tu visita"))
-    add("d05-esto-o-aquello", "2026-12-13", "11:00", "Carrusel", "Comentarios", sl,
-        f"Esto o aquello: ¿cómo es tu hijo? 🤔\n\nDesliza y responde en comentarios con A o B para cada uno 👇\n\n🎨 Pintar o 🧱 construir\n🎤 Cantar en inglés o 💃 bailar en francés\n⚽ Patio o 📖 biblioteca\n\nEn Mi Nación hay espacio para todos. ¿Quieres conocernos?\n{WA}\n\n{TAGS}")
+# 5 · Recorrido por el preescolar (contenido real + comentarios)
+if want("d05-recorrido-preescolar"):
+    n = 6
+    t = [("p7.jpg", "Área de juegos", "Resbaladillas, casitas y pasto para correr.", (.5, .55), (Y, G, P)),
+         ("p4.jpg", "Nuestro patio", "Aquí celebramos, jugamos y nos reunimos con las familias.", (.5, .5), (B, C, Y)),
+         ("v1_8.jpg", "Cada rincón con color", "Murales y decoraciones hechas para ellos.", (.5, .4), (LG, G, G)),
+         ("p6.jpg", "Espacios para convivir", "Las familias son parte de la vida del colegio.", (.5, .5), (P, C, Y))]
+    sl = [L_photo_full(ph("v6_8.jpg"), "Preescolar · Fresno 172", "Un recorrido por nuestro preescolar", "Desliza y conoce sus espacios.", (.5, .55), Y, n, 0, swipe_=True)]
+    for k, (f, ti, b, fo, c) in enumerate(t): sl.append(L_pola(ph(f), f"{k+1:02d}", ti, b, *c, fo, n, k + 1, rot=(3 if k % 2 else -3)))
+    sl.append(L_cta(C, G, G, "Ven a recorrerlo en persona", "Agenda tu visita y conoce el preescolar con tu hijo.", n, 5, btn="Agenda tu visita"))
+    add("d05-recorrido-preescolar", "2026-12-13", "11:00", "Carrusel", "Contenido real + comentarios", sl,
+        f"Te llevamos de recorrido por nuestro preescolar en Fresno 172 🌳\n\n🛝 Área de juegos\n🎉 Nuestro patio\n🎨 Rincones llenos de color\n🤝 Espacios para convivir con las familias\n\n¿Qué espacio le gustaría más a tu hijo? Cuéntanos en comentarios 👇\n\nAgenda tu visita y recórrelo en persona:\n{WA}\n\n{TAGS}")
 
 # 6 · Lo que dicen nuestros alumnos (prueba social)
 if want("d06-alumnos-dicen"):
@@ -138,8 +145,9 @@ if want("d06-alumnos-dicen"):
     q = [("Me gusta por mis amigos y por los maestros.", "Amaya · 3.º de primaria", G, C, Y),
          ("Me gusta venir a la escuela porque es divertido. Son muy pacientes.", "Valentina · primaria", B, C, Y),
          ("Mis clases favoritas: inglés y francés.", "Alumna de primaria", P, C, Y)]
-    sl = [L_type(C, G, P, "En sus palabras", "Lo que dicen nuestros alumnos", "Nadie lo cuenta mejor que ellos.", "heart", n, 0, swipe_=True)]
-    for k, (t, w, *c) in enumerate(q): sl.append(L_quote(*c, t, w, n, k + 1))
+    sl = [L_photo_full(ph("grupo.jpg"), "En sus palabras", "Lo que dicen nuestros alumnos", "Nadie lo cuenta mejor que ellos.", (.5, .3), Y, n, 0, swipe_=True)]
+    caras = ["amaya_c.jpg", "valentina_c.jpg", "frances_c.jpg"]
+    for k, (t, w, *c) in enumerate(q): sl.append(L_pola(ph(caras[k]), w, "“" + t + "”", None, *c, (.5, .45), n, k + 1, rot=(3 if k % 2 else -3)))
     sl.append(L_cta(C, G, G, "¿Quieres que tu hijo lo viva?", "Agenda tu visita y conoce a nuestros maestros.", n, 4, btn="Agenda tu visita"))
     add("d06-alumnos-dicen", "2026-12-16", "13:00", "Carrusel", "Prueba social + leads", sl,
         f"Le preguntamos a nuestros alumnos qué es lo que más les gusta de Mi Nación 💚\n\n💬 \"Me gusta por mis amigos y por los maestros.\" · Amaya, 3.º\n💬 \"Me gusta venir a la escuela porque es divertido.\" · Valentina\n💬 \"Mis clases favoritas: inglés y francés.\"\n\n¿Quieres que tu hijo lo viva? Agenda tu visita:\n{WA}\n\n{TAGS}")
@@ -153,13 +161,13 @@ if want("d07-visita-vacaciones"):
 # 8 · Felices fiestas
 if want("d08-felices-fiestas"):
     add("d08-felices-fiestas", "2026-12-24", "10:00", "Post", "Comunidad", [
-        L_type(G, C, Y, "Colegio Mi Nación", "Felices fiestas", "Gracias a cada familia por caminar con nosotros este año. Que estos días estén llenos de juego, descanso y abrazos.", "heart", 0, 0, big=130)],
+        L_photo_full(ph("v6_8.jpg"), "Colegio Mi Nación", "Felices fiestas", "Gracias a cada familia por caminar con nosotros este año.", (.5, .55), Y)],
         f"De parte de toda la comunidad de Mi Nación: ¡felices fiestas! 🎄💚\n\nGracias a cada familia por confiar en nosotros. Que estos días estén llenos de juego, descanso y abrazos.\n\n{TAGS}")
 
 # 9 · Año nuevo
 if want("d09-anio-nuevo"):
     add("d09-anio-nuevo", "2026-12-31", "10:00", "Post", "Comunidad + leads", [
-        L_type(Y, G, P, "Hola, 2027", "Un año más para aprender juntos", "¿Buscas escuela para el próximo ciclo? En enero te esperamos para conocernos.", "star", 0, 0, big=120)],
+        L_photo_full(ph("fachada1.jpg"), "Hola, 2027", "Un año más para aprender juntos", "¿Buscas escuela para el próximo ciclo? En enero te esperamos.", (.5, .3), Y)],
         f"¡Feliz año nuevo! ✨\n\nGracias por un 2026 lleno de aprendizajes, celebraciones y familias presentes. Vamos por un 2027 con más juego, más idiomas y más comunidad. 💚\n\n¿Buscas escuela para el próximo ciclo? Escríbenos y agenda tu visita en enero:\n{WA}\n\n{TAGS}")
 
 json.dump(posts, open("/home/claude/colegiominacionsocialmedia/plan/2026-12/posts.json", "w"), ensure_ascii=False, indent=1)
